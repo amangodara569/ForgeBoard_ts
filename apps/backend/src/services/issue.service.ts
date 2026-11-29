@@ -1,5 +1,6 @@
 import {findIssueById, findAllIssues} from "../repository/issue.repository";
 import type {Issue, IssueStatus} from "../types/issues.types";
+import { AppError } from "../utils/app-error"
 
 export const getAllIssues = async (status?: IssueStatus): Promise<Issue[]> =>{
     //here status?: IssueStatus used as a filter 
@@ -10,8 +11,11 @@ export const getAllIssues = async (status?: IssueStatus): Promise<Issue[]> =>{
     return issues;
 }
 
-export const getIssueById = async (id: string): Promise<Issue | null> => {
+export const getIssueById = async (id: string): Promise<Issue> => {
     const issue = await findIssueById(id);
+    if(!issue) {
+        throw new AppError(404, true, "Issue not found");
+    }
     return issue;
 }
 

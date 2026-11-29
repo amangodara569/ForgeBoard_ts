@@ -44,7 +44,6 @@ export const getIssueByIdHandler = async(
 ): Promise<void> => {
     const id = _req.params.id;
     if (typeof id !== "string" || id.length === 0) {
-        // A missing or malformed route parameter is a bad request.
         res.status(400).json({
             success: false,
             message: "Invalid issue id",
@@ -52,15 +51,7 @@ export const getIssueByIdHandler = async(
         return;
     }
 
-    // Look up the issue and return 404 if the service finds no match.
     const issue = await getIssueById(id);
-    if (!issue) {
-        res.status(404).json({
-            success: false,
-            message: "Issue not found",
-        });
-        return;
-    }
     res.status(200).json({
         success: true,
         data: issue,
