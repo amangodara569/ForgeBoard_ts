@@ -1,0 +1,5 @@
+
+# This tells pnpm to look for projects inside apps and packages.
+packages:
+  - "apps/*"
+  - "packages/*"
